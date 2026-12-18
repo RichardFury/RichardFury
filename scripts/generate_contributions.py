@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
 import os
 import re
@@ -77,6 +78,8 @@ def parse_public_page(html: str) -> tuple[int, dict[str, int]]:
         days[date_str] = int(nm.group(1).replace(",", "")) if nm else 0
     for d in date_by_id.values():
         days.setdefault(d, 0)
+    if not days:
+        raise ValueError("no contribution days parsed from page")
     return total, days
 
 
@@ -104,6 +107,27 @@ def build_heatmap(days: dict[str, int], today: date) -> list[list[int]]:
             col.append(days.get(d.isoformat(), 0) if start <= d <= today else 0)
         cols.append(col)
     return cols
+
+
+def heatmap_anchor(days: dict[str, int], today: date) -> date:
+    """Anchor the 12-month window to the latest day with activity.
+
+    Using today instead would shift the window every day and make
+    "data unchanged" produce a new SVG each day.
+    """
+    active = [date.fromisoformat(d) for d, c in days.items() if c > 0]
+    return max(active) if active else today
+
+
+def validate_year_page(year: int, total: int, days: dict[str, int]) -> None:
+    """Fail loudly if the HTML structure changed and days went missing."""
+    expected = 366 if calendar.isleap(year) else 365
+    if len(days) != expected:
+        raise ValueError(f"incomplete day coverage for {year}: {len(days)} != {expected}")
+    if sum(days.values()) != total:
+        raise ValueError(
+            f"daily counts for {year} sum to {sum(days.values())} != total {total}"
+        )
 
 
 def display_repo_name(full_name: str) -> str:
@@ -359,10 +383,11 @@ def main(argv: list[str] | None = None) -> None:
     all_days: dict[str, int] = {}
     for year in years:
         total, days = parse_public_page(fetch_public_year(args.login, year))
+        validate_year_page(year, total, days)
         year_totals[year] = total
         all_days.update(days)
 
-    heatmap = build_heatmap(all_days, today)
+    heatmap = build_heatmap(all_days, heatmap_anchor(all_days, today))
     token = os.environ.get("GITHUB_TOKEN") or ""
     top_repos = fetch_top_repos(args.login, token, years) if token else None
     model = build_model(year_totals, all_days, heatmap, top_repos, today)

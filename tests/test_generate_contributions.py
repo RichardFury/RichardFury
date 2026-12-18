@@ -1,8 +1,10 @@
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -163,6 +165,67 @@ class TestBuildModel(unittest.TestCase):
         self.assertEqual(m["total"], 23)
         self.assertEqual(m["years"][0], {"year": 2018, "count": 1})
         self.assertIsNone(m["top_repos"])
+
+
+def _zero_year(year):
+    d = date(year, 1, 1)
+    out = {}
+    while d.year == year:
+        out[d.isoformat()] = 0
+        d += timedelta(days=1)
+    return out
+
+
+class TestHeatmapAnchor(unittest.TestCase):
+    def test_anchor_is_latest_active_day_not_today(self):
+        days = {"2025-12-18": 1, "2026-12-18": 2}
+        self.assertEqual(gc.heatmap_anchor(days, date(2026, 12, 19)), date(2026, 12, 18))
+
+    def test_anchor_changes_only_when_data_changes(self):
+        days = {"2026-12-18": 2}
+        a = gc.build_heatmap(days, gc.heatmap_anchor(days, date(2026, 12, 18)))
+        b = gc.build_heatmap(days, gc.heatmap_anchor(days, date(2026, 12, 19)))
+        self.assertEqual(a, b)
+
+    def test_anchor_defaults_to_today_when_no_data(self):
+        self.assertEqual(gc.heatmap_anchor({}, date(2026, 12, 18)), date(2026, 12, 18))
+
+
+class TestValidateYearPage(unittest.TestCase):
+    def test_accepts_a_complete_year(self):
+        days = _zero_year(2026)
+        days["2026-01-01"] = 5
+        gc.validate_year_page(2026, 5, days)
+
+    def test_rejects_incomplete_day_coverage(self):
+        with self.assertRaises(ValueError):
+            gc.validate_year_page(2026, 5, {"2026-01-01": 5})
+
+    def test_rejects_days_that_do_not_sum_to_total(self):
+        days = _zero_year(2026)
+        with self.assertRaises(ValueError):
+            gc.validate_year_page(2026, 5, days)
+
+
+class TestMainFailure(unittest.TestCase):
+    def test_main_aborts_on_garbage_page_and_leaves_assets_untouched(self):
+        with tempfile.TemporaryDirectory() as d:
+            sentinel = Path(d) / "contributions-light.svg"
+            sentinel.write_text("SENTINEL")
+            with mock.patch.object(gc, "fetch_public_year", return_value="<html>garbage</html>"):
+                with self.assertRaises(Exception):
+                    gc.main(["--out", d, "--today", "2026-12-18"])
+            self.assertEqual(sentinel.read_text(), "SENTINEL")
+
+    def test_main_aborts_on_total_only_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            sentinel = Path(d) / "contributions-light.svg"
+            sentinel.write_text("SENTINEL")
+            html = "<h2>13 contributions in 2026</h2>"
+            with mock.patch.object(gc, "fetch_public_year", return_value=html):
+                with self.assertRaises(ValueError):
+                    gc.main(["--out", d, "--today", "2026-12-18"])
+            self.assertEqual(sentinel.read_text(), "SENTINEL")
 
 
 if __name__ == "__main__":
