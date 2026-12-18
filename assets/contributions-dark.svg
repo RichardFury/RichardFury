@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-labelledby="contrib-title contrib-desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <title id="contrib-title">Richard Fury — GitHub contribution overview</title>
-<desc id="contrib-desc">127 public contributions since 2018. Yearly totals: 2018 1, 2019 0, 2020 22, 2021 5, 2022 45, 2023 4, 2024 12, 2025 22, 2026 16. Top repositories: richardfury.github.io 27; power-spectrum 17; Gadget4-neutrino 12.</desc>
+<desc id="contrib-desc">128 public contributions since 2018. Yearly totals: 2018 1, 2019 0, 2020 22, 2021 5, 2022 45, 2023 4, 2024 12, 2025 22, 2026 17. Top repositories: richardfury.github.io 27; power-spectrum 17; Gadget4-neutrino 12.</desc>
 <rect x="0.5" y="0.5" width="879" height="479" rx="18" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
 <text x="32" y="40" font-size="11" font-weight="600" letter-spacing="1.4" fill="#8B949E">CONTRIBUTIONS · RICHARD FURY</text>
 <text x="848" y="40" text-anchor="end" font-size="11" font-weight="600" letter-spacing="1.4" fill="#8B949E">GITHUB.COM/RICHARDFURY</text>
-<text x="32" y="104" font-size="64" font-weight="700" letter-spacing="-1.5" fill="#E6EDF3">127</text>
+<text x="32" y="104" font-size="64" font-weight="700" letter-spacing="-1.5" fill="#E6EDF3">128</text>
 <text x="32" y="128" font-size="14" fill="#8B949E">public contributions since 2018</text>
 <line x1="32" y1="146" x2="848" y2="146" stroke="#30363D" stroke-width="1"/>
 <text x="32" y="170" font-size="11" font-weight="600" letter-spacing="1.4" fill="#8B949E">BY YEAR</text>
@@ -31,8 +31,8 @@
 <rect x="409.7" y="267" width="28" height="47" rx="4" fill="#3FB950"/>
 <text x="423.7" y="260" text-anchor="middle" font-size="11" font-weight="600" fill="#8B949E">22</text>
 <text x="423.7" y="334" text-anchor="middle" font-size="11" fill="#8B949E">2025</text>
-<rect x="461.9" y="280" width="28" height="34" rx="4" fill="#3FB950"/>
-<text x="475.9" y="273" text-anchor="middle" font-size="11" font-weight="600" fill="#8B949E">16</text>
+<rect x="461.9" y="278" width="28" height="36" rx="4" fill="#3FB950"/>
+<text x="475.9" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#8B949E">17</text>
 <text x="475.9" y="334" text-anchor="middle" font-size="11" fill="#8B949E">2026</text>
 <line x1="32" y1="314" x2="502" y2="314" stroke="#30363D" stroke-width="1"/>
 <text x="548" y="170" font-size="11" font-weight="600" letter-spacing="1.4" fill="#8B949E">TOP REPOSITORIES · COMMITS</text>
@@ -438,6 +438,6 @@
 <rect x="656" y="402" width="10" height="10" rx="2" fill="#161B22"/>
 <rect x="656" y="414" width="10" height="10" rx="2" fill="#161B22"/>
 <rect x="656" y="426" width="10" height="10" rx="2" fill="#0E4429"/>
-<rect x="656" y="438" width="10" height="10" rx="2" fill="#161B22"/>
+<rect x="656" y="438" width="10" height="10" rx="2" fill="#006D32"/>
 <text x="32" y="466" font-size="10" fill="#8B949E">Public contributions only · GitHub</text>
 </svg>
